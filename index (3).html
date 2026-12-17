@@ -1,0 +1,377 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#16833b"><title>MihinpurwaCart</title><style>
+:root{--g:#16833b;--o:#f47b32;--bg:#f5f8f5;--ink:#18251b;--muted:#78857b;--line:#e5ece5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui}button,input,textarea{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:11px 14px;display:flex;justify-content:space-between;align-items:center;z-index:4}.brand{display:flex;gap:9px;align-items:center}.logo{background:#e8f6eb;color:var(--g);padding:10px;border-radius:12px;font-size:23px}.brand b{display:block}.brand small{display:block;color:var(--muted);font-size:10px}.iconbtn{background:white;border:1px solid var(--line);border-radius:10px;padding:9px}.wrap{max-width:1050px;margin:auto;padding:14px}.hero{background:linear-gradient(115deg,#e7f7e9,#f3faef 70%,#fff0e2);border-radius:22px;padding:26px 22px;display:flex;align-items:center;justify-content:space-between;gap:8px}.eyebrow{color:var(--g);font-size:10px;font-weight:800;letter-spacing:1.3px}.hero h1{font-size:clamp(30px,8vw,46px);line-height:1.08;margin:10px 0}.hero h1 span{color:var(--g)}.hero p,.muted{color:var(--muted);font-size:12px}.heroart{font-size:62px;background:#ffffff99;padding:20px;border-radius:20px}.search{display:flex;gap:9px;background:white;border:1px solid var(--line);border-radius:13px;padding:12px;margin:15px 0}.search input{border:0;outline:0;flex:1;min-width:0}.section{margin:25px 0}.secthead{display:flex;justify-content:space-between;align-items:end}.secthead h2,.page h2{font-size:22px;margin:5px 0 14px}.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.cat{border:1px solid var(--line);background:white;border-radius:13px;padding:12px 4px;font-size:11px;font-weight:700}.cat span{display:block;font-size:24px;margin-bottom:4px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product,.card,.order{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.pimg{height:112px;background:#edf6ee;display:grid;place-items:center;font-size:38px}.pimg img{width:100%;height:100%;object-fit:cover}.pbody{padding:11px}.pbody small{color:var(--muted);font-size:10px}.pbody b{display:block;margin:4px 0}.price{color:var(--g);font-size:18px;font-weight:850}.btn{border:0;background:var(--g);color:white;border-radius:10px;padding:11px 14px;font-weight:750}.btn:disabled{opacity:.5}.btn.small,.btn.full{width:100%;margin-top:9px}.btn.small{font-size:12px;padding:8px}.btn.light{background:#eaf5ec;color:#165d2c}.page{max-width:700px;margin:20px auto}.card{padding:16px;margin:12px 0}.field{width:100%;border:1px solid #dce6dd;border-radius:10px;padding:12px;margin:7px 0 13px}label{font-size:12px;font-weight:700}.notice{background:#fff7e9;border:1px solid #f4dfb9;color:#775a29;border-radius:10px;padding:11px;font-size:12px;margin:12px 0}.error{color:#bd322b;font-size:12px}.success{color:var(--g);font-size:12px;overflow-wrap:anywhere}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.cartline{padding:12px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:9px}.qty button{border:1px solid var(--line);background:#f8fbf8;border-radius:7px;padding:5px 10px}.order{padding:13px;margin:10px 0}.status{background:#eaf6ec;color:var(--g);border-radius:20px;padding:4px 8px;font-size:10px}.empty{text-align:center;color:var(--muted);padding:28px}.bottom{position:sticky;bottom:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}.bottom button{border:0;background:none;color:#657168;font-size:10px}.bottom button b{display:block;font-size:19px}.bottom button.active{color:var(--g);font-weight:800}footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.cats{grid-template-columns:repeat(8,1fr)}.pimg{height:145px}.bottom{display:none}.wrap{padding:22px}}@media(max-width:390px){.heroart{font-size:45px;padding:13px}.hero h1{font-size:29px}}
+</style><style>
+/* ===== MihinpurwaCart add-on: Common Catalogue (new section only) ===== */
+.cg{margin-top:14px}.cg h3{margin:0 0 4px}.cg .cg-sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.cg-tabs{display:flex;gap:8px;margin:10px 0}.cg-tabs button{flex:1;padding:10px 6px;border:1px solid var(--line);background:#fff;border-radius:12px;font-weight:700;color:var(--ink)}
+.cg-tabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.cg-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}.cg-chips button{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--ink)}
+.cg-chips button.on{background:#e7f5ea;border-color:var(--g);color:var(--g);font-weight:700}
+.cg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cg-item{border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cg-item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#f1f6f1}
+.cg-item b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}.cg-item small{color:var(--muted)}
+.cg-item .btn{margin-top:auto}.cg-badge{color:var(--g);font-weight:700;font-size:12px}
+.cg-form{border:2px solid var(--g);border-radius:14px;background:#f4fbf5;padding:12px;margin:10px 0}
+.cg-form .cg-head{display:flex;gap:10px;align-items:center;margin-bottom:6px}.cg-form .cg-head img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.cg-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cg-acts{display:flex;gap:8px;margin-top:10px}.cg-acts .btn{flex:1}
+.cg-prev{max-width:140px;border-radius:10px;margin-top:6px;display:block}.cg-empty{padding:18px;text-align:center;color:var(--muted)}
+.cg-shop{display:block;color:var(--g);font-weight:600}.cg-unit{font-weight:400;color:var(--muted)}
+@media(min-width:700px){.cg-grid{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header class="top"><div class="brand"><div class="logo">🛒</div><div><b>MihinpurwaCart</b><small>Apne Bazaar Ki Apni Shopping</small></div></div><div><button class="iconbtn" onclick="show('cart')">🛍️ <span id="count">0</span></button><button class="iconbtn" onclick="show('account')">👤</button></div></header><main id="app" class="wrap"></main>
+<nav class="bottom"><button onclick="show('home')" id="n-home" class="active"><b>⌂</b>Home</button><button onclick="show('shops')" id="n-shops"><b>🏪</b>Shops</button><button onclick="show('orders')" id="n-orders"><b>📦</b>Orders</button><button onclick="show('account')" id="n-account"><b>👤</b>Account</button></nav><footer>© 2026 MihinpurwaCart · Mihinpurwa, Bahraich</footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>
+// Firebase configuration for MihinpurwaCart.
+const FIREBASE_CONFIG={apiKey:"AIzaSyD9HOdWpc_enLgqi9hDVXy5kmPrRG4g6GM",authDomain:"mihinpurwacart.firebaseapp.com",projectId:"mihinpurwacart",storageBucket:"mihinpurwacart.firebasestorage.app",messagingSenderId:"987147034419",appId:"1:987147034419:web:913f1a8852cb66a25fa846"};
+const ready=Object.values(FIREBASE_CONFIG).every(v=>v&&!String(v).startsWith("PASTE_"));let auth=null,db=null,user=null,userRole="customer",confirmOtp=null,products=[],shops=[],cart=JSON.parse(localStorage.getItem("mcart")||"[]"),page="home";
+if(ready){firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(async u=>{user=u;userRole="customer";if(u){try{let r=db.collection("users").doc(u.uid),s=await r.get();if(!s.exists){await r.set({uid:u.uid,email:u.email||"",name:u.displayName||"",phone:u.phoneNumber||"",role:"customer",createdAt:firebase.firestore.FieldValue.serverTimestamp(),active:true})}else{userRole=s.data().role||"customer";await r.set({email:u.email||s.data().email||"",name:u.displayName||s.data().name||"",phone:u.phoneNumber||s.data().phone||"",lastLoginAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}}catch(e){console.error(e)}}render()});db.collection("products").where("active","==",true).onSnapshot(s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));if(page==="home")render()},e=>console.error(e));db.collection("shops").where("status","==","approved").onSnapshot(s=>{shops=s.docs.map(d=>({id:d.id,...d.data()}));if(page==="shops"||page==="dashboard")render()},e=>console.error(e))}
+const cats=[["🛒","Grocery"],["🥬","Vegetables"],["🍎","Fruits"],["🥛","Dairy"],["🍪","Snacks"],["🔌","Electronics"],["👕","Fashion"],["🧹","Household"]],money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function note(s){return '<div class="notice">'+esc(s)+'</div>'}function save(){localStorage.setItem("mcart",JSON.stringify(cart));document.getElementById("count").textContent=cart.reduce((a,x)=>a+x.quantity,0)}
+function show(p){page=p;render();scrollTo(0,0)}function add(id){let p=products.find(x=>x.id===id);if(!p)return;let x=cart.find(x=>x.id===id);if(x)x.quantity++;else cart.push({...p,quantity:1});save();render()}
+function qty(id,d){let x=cart.find(x=>x.id===id);if(x)x.quantity+=d;cart=cart.filter(x=>x.quantity>0);save();render()}
+function cards(list){return list.map(p=>'<article class="product"><div class="pimg">'+(p.imageUrl?'<img src="'+esc(p.imageUrl)+'" alt="'+esc(p.name)+'">':'🛍️')+'</div><div class="pbody"><small>'+esc(p.category||"Local product")+'</small><b>'+esc(p.name)+'</b>'+(p.shopName?'<small class="cg-shop">🏪 '+esc(p.shopName)+'</small>':'')+'<div class="price">'+money(p.price)+(p.unit?'<small class="cg-unit"> / '+esc(p.unit)+'</small>':'')+'</div><small>'+(Number(p.stock)>0?'Stock: '+Number(p.stock):'Out of stock')+'</small><button class="btn small" '+(Number(p.stock)<=0?'disabled':'')+' onclick="add(\''+esc(p.id)+'\')">Add to cart</button></div></article>').join("")}
+function home(){return '<section class="hero"><div><div class="eyebrow">MIHINPURWA KA APNA MARKET</div><h1>Roz ki shopping,<br><span>ab apne bazaar se.</span></h1><p>Local dukaanon ke products ek jagah. Ghar baithe order karein.</p><b style="color:var(--g);font-size:12px">📍 Mihinpurwa, Bahraich, UP</b></div><div class="heroart">🛒</div></section><div class="search">🔎 <input id="search" placeholder="Aaj kya mangwana hai?" oninput="filterProducts()"></div><section class="section"><div class="secthead"><h2>Categories</h2></div><div class="cats">'+cats.map(c=>'<button class="cat" onclick="document.getElementById(\'search\').value=\''+c[1]+'\';filterProducts()"><span>'+c[0]+'</span>'+c[1]+'</button>').join("")+'</div></section><section class="section"><div class="secthead"><h2>Local Products</h2><span class="muted" id="pc">'+products.length+' products</span></div><div id="grid" class="products">'+cards(products)+'</div>'+(!ready?note("Firebase config add karne ke baad real products yahan load honge. Koi fake products nahi dikhaye ja rahe."):products.length===0?'<div class="empty">Abhi approved shops ke products available nahi hain.</div>':'')+'</section>'}
+function filterProducts(){let t=document.getElementById("search")?.value.toLowerCase()||"",a=products.filter(p=>(p.name||"").toLowerCase().includes(t));let g=document.getElementById("grid");if(g)g.innerHTML=cards(a);let n=document.getElementById("pc");if(n)n.textContent=a.length+" products"}function cartPage(){let total=cart.reduce((a,x)=>a+x.price*x.quantity,0);return '<section class="page"><h2>Your Cart</h2>'+(cart.length?'<div class="card">'+cart.map(x=>'<div class="row cartline"><div><b>'+esc(x.name)+'</b><div class="muted">'+money(x.price)+' each</div></div><div class="qty"><button onclick="qty(\''+esc(x.id)+'\',-1)">−</button>'+x.quantity+'<button onclick="qty(\''+esc(x.id)+'\',1)">+</button></div></div>').join("")+'</div><div class="card"><h3>Checkout</h3><label>Delivery address</label><textarea id="address" class="field" rows="3" placeholder="House, mohalla, Mihinpurwa, Bahraich"></textarea><div class="row"><span>Subtotal</span><b>'+money(total)+'</b></div>'+note("Cash on Delivery only. Delivery charge shop/area confirmation ke baad final hoga.")+'<button class="btn full" onclick="checkout()">Place COD Order</button><div id="checkoutMsg"></div></div>':'<div class="empty">Cart khaali hai. Home par shopping karein.</div>')+'</section>'}
+async function checkout(){let out=document.getElementById("checkoutMsg"),address=document.getElementById("address")?.value.trim();if(!user){show("login");return}if(!ready||!db){out.innerHTML=note("Firebase configure karna zaroori hai.");return}if(!address){out.innerHTML=note("Delivery address enter karein.");return}try{let items=cart.map(x=>({productId:x.id,name:x.name,price:Number(x.price),quantity:x.quantity,shopId:x.shopId||null}));if(items.some(x=>!x.name||!Number.isFinite(x.price)||x.price<0||!Number.isInteger(x.quantity)||x.quantity<1))throw Error("Invalid cart item");let subtotal=items.reduce((s,x)=>s+x.price*x.quantity,0),r=await db.collection("orders").add({customerId:user.uid,items,address,paymentMethod:"cod",paymentStatus:"pending",orderStatus:"placed",subtotal,deliveryFee:0,total:subtotal,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});cart=[];save();out.innerHTML='<p class="success">Order placed. Order ID: '+esc(r.id)+'</p>';render()}catch(e){out.innerHTML='<p class="error">'+esc(e.message)+'</p>'}}
+function login(){return '<section class="page card"><h2>Login / Create Account</h2><p class="muted">MihinpurwaCart mein email ya Google se free sign in karein.</p>'+(!ready?note("Firebase configuration missing hai."):'')+'<label>Email address</label><input id="email" class="field" type="email" autocomplete="email" placeholder="you@example.com"><label>Password</label><input id="password" class="field" type="password" autocomplete="current-password" placeholder="At least 6 characters"><button class="btn full" onclick="emailLogin()">Login with Email</button><button class="btn light full" onclick="emailSignup()">Create New Account</button><div style="text-align:center;margin:14px 0;color:#78857b">OR</div><button class="btn full" style="background:#fff;color:#222;border:1px solid #dce6dd" onclick="googleLogin()">🌐 Continue with Google</button><div id="loginmsg"></div><p class="muted">Password bhool gaye? <a href="#" onclick="resetPassword();return false">Reset password</a></p></section>'}
+function loginMessage(t,ok=false){let e=document.getElementById("loginmsg");if(e)e.innerHTML='<p class="'+(ok?'success':'error')+'">'+esc(t)+'</p>'}
+function loginValues(){let email=(document.getElementById("email")?.value||"").trim(),password=document.getElementById("password")?.value||"";if(!email||!password)throw Error("Email aur password dono bharein.");if(password.length<6)throw Error("Password kam se kam 6 characters ka hona chahiye.");return {email,password}}
+async function emailLogin(){try{if(!auth)throw Error("Firebase config missing hai.");let v=loginValues();await auth.signInWithEmailAndPassword(v.email,v.password);show("account")}catch(e){loginMessage(e.message)}}
+async function emailSignup(){try{if(!auth)throw Error("Firebase config missing hai.");let v=loginValues();await auth.createUserWithEmailAndPassword(v.email,v.password);show("account")}catch(e){loginMessage(e.message)}}
+async function googleLogin(){try{if(!auth)throw Error("Firebase config missing hai.");let provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await auth.signInWithRedirect(provider)}catch(e){loginMessage(e.message)}}
+async function resetPassword(){try{if(!auth)throw Error("Firebase config missing hai.");let email=(document.getElementById("email")?.value||"").trim();if(!email)throw Error("Pehle email address bharein.");await auth.sendPasswordResetEmail(email);loginMessage("Password reset email bhej diya gaya hai.",true)}catch(e){loginMessage(e.message)}}
+async function orders(){if(!user)return login();return '<section class="page"><h2>My Orders</h2><div id="orderlist" class="muted">Loading...</div></section>'}
+async function loadOrders(){if(!user||!db)return;let el=document.getElementById("orderlist");if(!el)return;try{let s=await db.collection("orders").where("customerId","==",user.uid).get(),a=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));el.innerHTML=a.length?a.map(o=>'<article class="order"><div class="row"><b>Order #'+esc(o.id.slice(0,8))+'</b><span class="status">'+esc(o.orderStatus)+'</span></div><p class="muted">'+(o.items||[]).map(i=>esc(i.name)+' × '+i.quantity).join(", ")+'</p><b>'+money(o.total)+'</b><p class="muted">Payment: '+esc(o.paymentMethod)+' · '+esc(o.paymentStatus)+'</p></article>').join(""):'<div class="empty">Abhi koi order nahi hai.</div>'}catch(e){el.innerHTML='<p class="error">'+esc(e.message)+'</p>'}}
+function needLogin(){if(!user){show("login");return false}if(!ready){alert("Pehle Firebase config add karein.");return false}return true}
+function msg(id,t,ok=false){let e=document.getElementById(id);if(e)e.innerHTML='<p class="'+(ok?'success':'error')+'">'+esc(t)+'</p>'}
+async function applyShop(){if(!needLogin())return;let name=document.getElementById("shopName").value.trim(),owner=document.getElementById("shopOwner").value.trim(),phone=document.getElementById("shopPhone").value.trim(),category=document.getElementById("shopCategory").value,address=document.getElementById("shopAddress").value.trim();if(!name||!owner||!phone||!address){msg("shopMsg","Saari required details bharein.");return}try{await db.collection("shopApplications").add({uid:user.uid,shopName:name,ownerName:owner,phone,category,address,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});msg("shopMsg","Application submit ho gayi! Admin approval ke baad shop live hogi.",true);document.getElementById("shopForm").reset()}catch(e){msg("shopMsg",e.message)}}
+async function applyPartner(){if(!needLogin())return;let name=document.getElementById("dpName").value.trim(),phone=document.getElementById("dpPhone").value.trim(),address=document.getElementById("dpAddress").value.trim(),vehicle=document.getElementById("dpVehicle").value;if(!name||!phone||!address){msg("dpMsg","Saari required details bharein.");return}try{await db.collection("deliveryApplications").add({uid:user.uid,name,phone,address,vehicle,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});msg("dpMsg","Joining request submit ho gayi! Approval ka wait karein.",true);document.getElementById("dpForm").reset()}catch(e){msg("dpMsg",e.message)}}
+async function addProduct(){if(!needLogin())return;let shopId=document.getElementById("myShop").value,name=document.getElementById("prodName").value.trim(),price=Number(document.getElementById("prodPrice").value),stock=Number(document.getElementById("prodStock").value),category=document.getElementById("prodCategory").value,imageUrl=document.getElementById("prodImage").value.trim();if(!shopId||!name||!Number.isFinite(price)||price<=0||!Number.isInteger(stock)||stock<0){msg("prodMsg","Shop, product name, valid price aur stock bharein.");return}try{let sh=await db.collection("shops").doc(shopId).get();if(!sh.exists||sh.data().ownerId!==user.uid||sh.data().status!=="approved")throw Error("Aapki approved shop nahi mili.");await db.collection("products").add({shopId,shopName:sh.data().shopName,ownerId:user.uid,name,price,stock,category,imageUrl,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()});msg("prodMsg","Product publish ho gaya!",true);document.getElementById("prodForm").reset()}catch(e){msg("prodMsg",e.message)}}
+async function adminLoad(){if(!needLogin())return;if(userRole!=="admin"){msg("adminMsg","Admin access nahi hai. Firebase users collection mein apne account ka role=admin set karein.");return}let el=document.getElementById("adminLists");if(!el)return;el.innerHTML="Loading...";try{let [sa,da]=await Promise.all([db.collection("shopApplications").where("status","==","pending").get(),db.collection("deliveryApplications").where("status","==","pending").get()]);let html='<h3>Shop applications</h3>';html+=sa.empty?'<p class="muted">No pending shop requests.</p>':sa.docs.map(d=>{let x=d.data();return '<div class="order"><b>'+esc(x.shopName)+'</b><p class="muted">'+esc(x.ownerName)+' · '+esc(x.phone)+' · '+esc(x.category)+'<br>'+esc(x.address)+'</p><button class="btn small" onclick="approveShop(\''+d.id+'\')">Approve shop</button> <button class="btn light small" onclick="rejectRequest(\'shopApplications\',\''+d.id+'\')">Reject</button></div>'}).join("");html+='<h3>Delivery partner applications</h3>';html+=da.empty?'<p class="muted">No pending partner requests.</p>':da.docs.map(d=>{let x=d.data();return '<div class="order"><b>'+esc(x.name)+'</b><p class="muted">'+esc(x.phone)+' · '+esc(x.vehicle)+'<br>'+esc(x.address)+'</p><button class="btn small" onclick="approvePartner(\''+d.id+'\')">Approve partner</button> <button class="btn light small" onclick="rejectRequest(\'deliveryApplications\',\''+d.id+'\')">Reject</button></div>'}).join("");el.innerHTML=html}catch(e){el.innerHTML='<p class="error">'+esc(e.message)+'</p>'}}
+async function approveShop(id){try{let r=db.collection("shopApplications").doc(id),s=await r.get(),x=s.data();await db.collection("shops").add({ownerId:x.uid,shopName:x.shopName,ownerName:x.ownerName,phone:x.phone,category:x.category,address:x.address,status:"approved",createdAt:firebase.firestore.FieldValue.serverTimestamp()});await r.update({status:"approved",reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});adminLoad()}catch(e){alert(e.message)}}
+async function approvePartner(id){try{let r=db.collection("deliveryApplications").doc(id),s=await r.get(),x=s.data();await db.collection("deliveryPartners").doc(x.uid).set({uid:x.uid,name:x.name,phone:x.phone,address:x.address,vehicle:x.vehicle,status:"approved",createdAt:firebase.firestore.FieldValue.serverTimestamp()});await r.update({status:"approved",reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});adminLoad()}catch(e){alert(e.message)}}
+async function rejectRequest(col,id){try{await db.collection(col).doc(id).update({status:"rejected",reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});adminLoad()}catch(e){alert(e.message)}}
+function shopsPage(){return '<section class="page"><h2>🏪 Local Shops</h2>'+(shops.length?shops.map(s=>'<div class="card"><b>'+esc(s.shopName)+'</b><p class="muted">'+esc(s.category)+' · '+esc(s.address)+'</p></div>').join(""):'<div class="empty">Abhi koi approved shop listed nahi hai.</div>')+'</section>'}
+function partnerCentre(){return '<section class="page"><h2>Partner Centre</h2><div class="card"><h3>🏪 Apni shop register karein</h3>'+(!user?'<button class="btn full" onclick="show(\'login\')">Login / Signup</button>':'<form id="shopForm" onsubmit="event.preventDefault();applyShop()"><label>Shop name *</label><input id="shopName" class="field" required><label>Owner name *</label><input id="shopOwner" class="field" required><label>Mobile number *</label><input id="shopPhone" class="field" required inputmode="tel"><label>Category</label><select id="shopCategory" class="field"><option>Grocery</option><option>Vegetables</option><option>Fruits</option><option>Dairy</option><option>Snacks</option><option>Electronics</option><option>Fashion</option><option>Other</option></select><label>Full shop address *</label><textarea id="shopAddress" class="field" required></textarea><button class="btn full">Submit shop request</button><div id="shopMsg"></div></form>')+'</div><div class="card"><h3>🛵 Delivery Partner Joining</h3>'+(!user?'<button class="btn full" onclick="show(\'login\')">Login / Signup</button>':'<form id="dpForm" onsubmit="event.preventDefault();applyPartner()"><label>Full name *</label><input id="dpName" class="field" required><label>Mobile number *</label><input id="dpPhone" class="field" required inputmode="tel"><label>Address *</label><textarea id="dpAddress" class="field" required></textarea><label>Vehicle</label><select id="dpVehicle" class="field"><option>Bicycle</option><option>Motorcycle</option><option>Other</option></select><button class="btn full">Submit joining request</button><div id="dpMsg"></div></form>')+'</div></section>'}
+function shopDashboard(){if(!user)return '<section class="page card"><h2>Shopkeeper Dashboard</h2><button class="btn full" onclick="show(\'login\')">Login / Signup</button></section>';let mine=shops.filter(s=>s.ownerId===user.uid);return '<section class="page"><h2>Shopkeeper Dashboard</h2>'+(!mine.length?note("Aapki approved shop abhi nahi hai. Partner Centre se registration karein."):'<div class="card"><h3>Add product</h3><form id="prodForm" onsubmit="event.preventDefault();addProduct()"><label>Approved shop</label><select id="myShop" class="field">'+mine.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.shopName)+'</option>').join("")+'</select><label>Product name</label><input id="prodName" class="field" required><label>Price (₹)</label><input id="prodPrice" class="field" type="number" min="1" required><label>Stock</label><input id="prodStock" class="field" type="number" min="0" required><label>Category</label><input id="prodCategory" class="field"><label>Image URL (optional)</label><input id="prodImage" class="field" type="url"><button class="btn full">Publish product</button><div id="prodMsg"></div></form></div>')+(mine.length&&typeof catalogueSection==='function'?catalogueSection(mine):'')+'</section>'}
+function render(){
+ save();
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.toggle("active",b.id==="n-"+page));
+ let a=document.getElementById("app");
+ if(page==="home")a.innerHTML=home();
+ else if(page==="cart")a.innerHTML=cartPage();
+ else if(page==="login")a.innerHTML=login();
+ else if(page==="orders"){a.innerHTML=orders();setTimeout(loadOrders,0)}
+ else if(page==="account"){
+   let body=user?'<p>'+esc(user.email||user.phoneNumber||user.displayName||'Signed in')+'</p><p class="muted">Account role: '+esc(userRole)+'</p><button class="btn light full" onclick="auth.signOut().then(()=>show(\'home\'))">Logout</button>':'<p class="muted">Account ke liye login karein.</p><button class="btn full" onclick="show(\'login\')">Login / Signup</button>';
+   body+='<button class="btn full" onclick="show(\'partner\')">Shop / Delivery Partner Centre</button>';
+   if(userRole==="admin")body+='<button class="btn full" onclick="show(\'admin\')">Admin Panel</button>';
+   body+='<button class="btn full" onclick="show(\'dashboard\')">Shopkeeper Dashboard</button>';
+   a.innerHTML='<section class="page card"><h2>My Account</h2>'+body+'</section>';
+ }
+ else if(page==="shops")a.innerHTML=shopsPage();
+ else if(page==="partner")a.innerHTML=partnerCentre();
+ else if(page==="dashboard")a.innerHTML=shopDashboard();
+ else if(page==="admin"){a.innerHTML='<section class="page"><h2>🛡️ Admin Panel</h2><div id="adminMsg"></div><div id="adminLists"></div></section>';adminLoad()}
+ else a.innerHTML=partnerCentre();
+}
+render();
+</script>
+<script>
+/* ===== MihinpurwaCart add-on: Common Catalogue + manual add with photo =====
+   Additive only. Every name here starts with cg / CG_ so it cannot collide with existing code.
+   Reuses the existing `products` collection and existing fields (shopId, shopName, ownerId, name,
+   price, stock, category, imageUrl, active, createdAt). Extra fields on catalogue/manual items: unit, catalogueId. */
+const CG_CATS=["Grocery","Dairy","Fruits & Vegetables","Snacks"];
+const CG_TINT={"Grocery":"#fff1d6","Dairy":"#e6f0ff","Fruits & Vegetables":"#e5f7e8","Snacks":"#ffe9d9"};
+const CG_PREFIX={"Grocery":"gro","Dairy":"dai","Fruits & Vegetables":"fnv","Snacks":"snk"};
+const CG_PAGE=40;
+const CG_UNITS=["kg","g","L","ml","pcs","dozen","pack","bunch"];
+const CG_RAW=`#Grocery
+Wheat Atta (Gehun Ka Atta)|kg|🌾|gehu aata chakki flour
+Multigrain Atta|kg|🌾|multi grain aata
+Maida (Refined Flour)|kg|🌾|maida flour
+Suji (Semolina)|kg|🌾|sooji rava rawa
+Besan (Gram Flour)|kg|🌾|chana flour
+Rice Flour (Chawal Ka Atta)|kg|🌾|chawal aata
+Ragi Atta (Finger Millet)|kg|🌾|mandua nachni
+Makki Atta (Corn Flour)|kg|🌽|makka cornmeal
+Sattu|kg|🌾|chana sattu
+Kuttu Atta (Buckwheat)|kg|🌾|vrat fasting
+Singhara Atta (Water Chestnut)|kg|🌾|vrat fasting
+Basmati Rice|kg|🍚|chawal basmati
+Sona Masoori Rice|kg|🍚|chawal sona masuri
+Regular Rice (Mota Chawal)|kg|🍚|chawal rice
+Poha (Flattened Rice)|kg|🍚|chiwda chura
+Dalia (Broken Wheat)|kg|🌾|daliya porridge
+Sabudana (Sago)|kg|⚪|sago vrat
+Sewai (Vermicelli)|pack|🍜|seviyan vermicelli
+Oats|pack|🥣|jai oats
+Murmura (Puffed Rice)|pack|🍚|kurmura muri
+Arhar / Toor Dal|kg|🫘|tur dal pigeon pea
+Moong Dal (Yellow)|kg|🫘|mung dal
+Moong Dal Chilka (Green Split)|kg|🫘|mung chilka
+Sabut Moong (Whole Green Gram)|kg|🫘|hari moong
+Masoor Dal (Red Lentil)|kg|🫘|lal dal
+Sabut Masoor (Whole Lentil)|kg|🫘|kali masoor
+Chana Dal|kg|🫘|bengal gram
+Urad Dal (White)|kg|🫘|dhuli urad
+Urad Dal Chilka (Black Split)|kg|🫘|kali urad
+Lobia (Black Eyed Peas)|kg|🫘|rongi chawli
+Rajma (Kidney Beans)|kg|🫘|rajmah
+Kabuli Chana (Chickpeas)|kg|🫘|chole safed chana
+Kala Chana (Black Chickpeas)|kg|🫘|desi chana
+Soya Chunks (Nutrela)|pack|🫘|soyabean badi
+Mustard Oil (Sarson Ka Tel)|L|🛢️|sarso tel kachi ghani
+Refined Soyabean Oil|L|🛢️|soya tel refined
+Sunflower Oil|L|🌻|surajmukhi tel
+Groundnut Oil (Moongfali Tel)|L|🥜|peanut oil
+Coconut Oil (Nariyal Tel)|L|🥥|nariyal tel
+Olive Oil|ml|🫒|zaitun
+Vanaspati Ghee|kg|🛢️|dalda vanaspati
+Iodized Salt (Namak)|kg|🧂|namak tata salt
+Rock Salt (Sendha Namak)|kg|🧂|sendha vrat
+Sugar (Cheeni)|kg|🍬|chini shakkar
+Jaggery (Gud)|kg|🟤|gur
+Mishri (Rock Sugar)|kg|🍬|misri
+Honey (Shahad)|g|🍯|shahad madhu
+Turmeric Powder (Haldi)|g|🟡|haldi
+Red Chilli Powder (Lal Mirch)|g|🌶️|lal mirch powder
+Coriander Powder (Dhaniya)|g|🌿|dhania powder
+Cumin Seeds (Jeera)|g|🌿|jira
+Mustard Seeds (Rai / Sarson)|g|⚫|rai
+Garam Masala|g|🥘|masala
+Black Pepper (Kali Mirch)|g|⚫|kali mirch
+Cardamom (Elaichi)|g|🌿|elaichi chhoti
+Cloves (Laung)|g|🌿|lavang
+Cinnamon (Dalchini)|g|🟤|dalchini
+Bay Leaf (Tej Patta)|g|🍃|tejpatta
+Asafoetida (Hing)|g|🟡|heeng
+Carom Seeds (Ajwain)|g|🌿|ajwayan
+Fennel Seeds (Saunf)|g|🌿|saunf
+Fenugreek Seeds (Methi Dana)|g|🌿|methi
+Kasuri Methi|g|🍃|dried methi
+Chaat Masala|g|🥘|chat masala
+Amchur (Dry Mango Powder)|g|🥭|aamchoor
+Kitchen King Masala|g|🥘|sabzi masala
+Pav Bhaji Masala|g|🥘|pavbhaji
+Chole Masala|g|🥘|chhole channa
+Sambar Masala|g|🥘|sambhar
+Tamarind (Imli)|g|🟤|imli
+Dry Red Chilli (Sabut Lal Mirch)|g|🌶️|sukhi mirch
+Whole Coriander (Sabut Dhaniya)|g|🌿|dhaniya seeds
+Star Anise (Chakra Phool)|g|⭐|chakri phool
+Almonds (Badam)|g|🌰|badaam
+Cashew (Kaju)|g|🌰|kaju
+Raisins (Kishmish)|g|🍇|kismis
+Walnuts (Akhrot)|g|🌰|akhrot
+Pistachios (Pista)|g|🌰|pista
+Dates (Khajoor)|g|🌴|khajur
+Peanuts (Moongfali)|kg|🥜|mungfali groundnut
+Makhana (Fox Nuts)|g|⚪|phool makhana lotus seeds
+Tea Leaves (Chai Patti)|g|🍵|chai tea
+Green Tea|pack|🍵|hari chai
+Instant Coffee|g|☕|coffee nescafe
+Malt Health Drink Powder|g|🥛|bournvita horlicks
+Glucose Powder|g|🥤|glucon-d energy
+Instant Noodles|pack|🍜|maggi noodles
+Pasta (Macaroni)|pack|🍝|macroni
+Tomato Ketchup|g|🍅|sauce
+Mixed Fruit Jam|g|🍓|jam
+Peanut Butter|g|🥜|moongfali makhan
+Mixed Pickle (Achar)|g|🥒|achaar pickle
+Papad|pack|🫓|appalam
+Baking Soda (Meetha Soda)|g|🧁|soda
+Cornflour|g|🌽|corn starch
+Custard Powder|g|🍮|custard
+White Vinegar (Sirka)|ml|🍶|sirka
+Bread (Loaf)|pack|🍞|double roti pav
+Corn Flakes|pack|🥣|cereal kellogg
+Chyawanprash|g|🟤|chyawanprash dabur
+#Dairy
+Full Cream Milk|L|🥛|doodh dudh
+Toned Milk|L|🥛|doodh
+Double Toned Milk|L|🥛|doodh
+Buffalo Milk (Bhains Ka Doodh)|L|🥛|dudh
+Cow Milk (Gaay Ka Doodh)|L|🥛|gai dudh
+Flavoured Milk (Chocolate)|ml|🥤|chocolate milk
+Curd (Dahi)|kg|🥣|dahi yogurt
+Set Curd (Matka Dahi)|kg|🥣|dahi
+Greek Yogurt|g|🥣|yoghurt
+Sweet Lassi|ml|🥤|meethi lassi
+Chaas (Buttermilk)|ml|🥤|chhach mattha
+Flavoured Yogurt|g|🍓|fruit yogurt
+Paneer|g|🧀|panir cottage cheese
+Malai Paneer (Soft)|g|🧀|panir
+Cheese Slices|pack|🧀|cheez slice
+Cheese Cubes|pack|🧀|cheez
+Mozzarella Cheese|g|🧀|pizza cheese
+Processed Cheese Block|g|🧀|cheez amul
+Cream Cheese|g|🧀|cheez
+Cheese Spread|g|🧀|cheez
+Tofu|g|⬜|soya paneer
+Butter (Salted)|g|🧈|makhan amul
+Butter (Unsalted)|g|🧈|makhan
+White Makkhan|g|🧈|safed makhan
+Desi Ghee|g|🧈|ghi
+Cow Ghee|g|🧈|gaay ghee
+Fresh Cream (Malai)|ml|🥛|cream
+Whipping Cream|ml|🥛|cream
+Milk Powder|g|🥛|doodh powder
+Condensed Milk|g|🥫|milkmaid
+Dairy Whitener|g|🥛|creamer
+Khoya (Mawa)|g|🟡|mawa
+Malai|g|🥛|cream
+Rabri|g|🍮|rabdi
+Shrikhand|g|🍮|srikhand
+Ice Cream (Vanilla)|pcs|🍨|ice-cream
+Ice Cream (Chocolate)|pcs|🍨|ice-cream
+Ice Cream (Butterscotch)|pcs|🍨|ice-cream
+Kulfi|pcs|🍦|malai kulfi
+Ice Cream Cone|pcs|🍦|cone
+Rasgulla|pack|⚪|rosogolla
+Gulab Jamun|pack|🟤|gulabjamun
+Soy Milk|ml|🥛|soya doodh
+Almond Milk|ml|🥛|badam doodh
+Eggs (Anda)|dozen|🥚|ande egg
+Brown Eggs (Desi Anda)|dozen|🥚|desi ande
+Milk Cake|g|🟫|milkcake
+Peda|g|🟤|pede
+Kalakand|g|⬜|kala kand
+Mishti Doi|pcs|🍮|meethi dahi
+#Fruits & Vegetables
+Potato (Aloo)|kg|🥔|aaloo batata
+Onion (Pyaz)|kg|🧅|pyaaz kanda
+Tomato (Tamatar)|kg|🍅|tamatar
+Green Chilli (Hari Mirch)|g|🌶️|mirchi
+Ginger (Adrak)|g|🫚|adrak
+Garlic (Lehsun)|g|🧄|lahsun
+Coriander Leaves (Dhaniya Patta)|bunch|🌿|hara dhaniya
+Mint (Pudina)|bunch|🌿|pudina
+Lemon (Nimbu)|pcs|🍋|nimbu
+Cauliflower (Phool Gobhi)|kg|🥦|gobhi gobi
+Cabbage (Patta Gobhi)|kg|🥬|bandh gobhi
+Brinjal (Baingan)|kg|🍆|baigan
+Lady Finger (Bhindi)|kg|🥒|okra
+Bottle Gourd (Lauki)|kg|🥒|ghiya doodhi
+Bitter Gourd (Karela)|kg|🥒|karele
+Ridge Gourd (Tori)|kg|🥒|turai
+Pumpkin (Kaddu)|kg|🎃|sitaphal
+Carrot (Gajar)|kg|🥕|gajar
+Radish (Mooli)|kg|🥕|muli
+Beetroot (Chukandar)|kg|🟣|chukander
+Cucumber (Kheera)|kg|🥒|kakdi khira
+Green Peas (Matar)|kg|🫛|mattar
+Spinach (Palak)|bunch|🥬|palak saag
+Fenugreek Leaves (Methi)|bunch|🥬|methi saag
+Mustard Greens (Sarson Saag)|bunch|🥬|sarson
+Capsicum (Shimla Mirch)|kg|🫑|shimla mirch
+Sweet Potato (Shakarkand)|kg|🍠|shakarkandi
+Colocasia (Arbi)|kg|🟤|arvi
+Pointed Gourd (Parwal)|kg|🥒|parval
+Tinda (Apple Gourd)|kg|🟢|tinda
+Drumstick (Sahjan)|kg|🌿|saijan moringa
+French Beans (Faliyan)|kg|🫛|fansi beans
+Raw Banana (Kaccha Kela)|kg|🍌|kela
+Sweet Corn (Bhutta)|pcs|🌽|makka corn
+Mushroom|pack|🍄|khumb
+Broccoli|pcs|🥦|brocoli
+Apple (Seb)|kg|🍎|seb
+Banana (Kela)|dozen|🍌|kela
+Orange (Santra)|kg|🍊|santara
+Mango (Aam)|kg|🥭|aam
+Grapes (Angoor)|kg|🍇|angur
+Pomegranate (Anar)|kg|🍎|anaar
+Papaya (Papita)|kg|🍈|papeeta
+Watermelon (Tarbooz)|kg|🍉|tarbuj
+Guava (Amrud)|kg|🍏|amrood
+Pineapple (Ananas)|pcs|🍍|annanas
+Muskmelon (Kharbuja)|kg|🍈|kharbooja
+Pear (Nashpati)|kg|🍐|nashpaati
+Sweet Lime (Mosambi)|kg|🍋|musambi
+Chikoo (Sapota)|kg|🟤|chiku
+#Snacks
+Glucose Biscuit|pack|🍪|parle-g biscuit
+Marie Biscuit|pack|🍪|marie
+Cream Biscuit|pack|🍪|sandwich biscuit
+Chocolate Cream Biscuit|pack|🍪|oreo chocolate
+Butter Cookies|pack|🍪|cookies
+Digestive Biscuit|pack|🍪|digestive
+Salted Cracker Biscuit|pack|🍪|cracker monaco
+Rusk (Toast)|pack|🍞|rask toast
+Jeera Biscuit|pack|🍪|namkeen biscuit
+Coconut Biscuit|pack|🍪|nariyal biscuit
+Potato Chips (Salted)|pack|🥔|wafers chips
+Masala Chips|pack|🥔|wafers chips
+Cream & Onion Chips|pack|🥔|wafers chips
+Corn Puffs (Masala)|pack|🌽|kurkure
+Nachos|pack|🌮|chips
+Aloo Bhujia|pack|🥨|bhujiya namkeen
+Bhujia Sev|pack|🥨|sev namkeen
+Moong Dal Namkeen|pack|🥨|dalmoth
+Mixture Namkeen|pack|🥨|chivda
+Khatta Meetha Namkeen|pack|🥨|namkeen
+Roasted Chana|pack|🥜|bhuna chana
+Peanut Masala|pack|🥜|masala moongfali
+Popcorn|pack|🍿|pop corn
+Roasted Makhana|pack|⚪|makhana snack
+Milk Chocolate Bar|pcs|🍫|dairy milk chocolate
+Dark Chocolate|pcs|🍫|chocolate
+Chocolate Wafer|pcs|🍫|kitkat wafer
+Eclairs Toffee|pack|🍬|toffee candy
+Mango Candy|pack|🍬|aam candy
+Mint Candy (Polo)|pack|🍬|pudina goli
+Lollipop|pcs|🍭|lolipop
+Chewing Gum|pack|🍬|bubble gum
+Jelly Candy|pack|🍬|jelly
+Chocolate Spread|g|🍫|choco spread
+Soan Papdi|pack|🟡|sonpapdi
+Gajak|pack|🟤|gajjak til
+Peanut Chikki|pack|🥜|moongfali chikki
+Til Laddu (Rewri)|pack|🟤|revdi til
+Cola Soft Drink|ml|🥤|coke pepsi thanda
+Lemon-Lime Soda|ml|🥤|sprite 7up
+Orange Soft Drink|ml|🍊|fanta
+Mango Drink|ml|🥭|frooti maaza
+Mixed Fruit Juice|ml|🧃|juice real
+Soda Water|ml|🫧|club soda
+Packaged Drinking Water|L|💧|bisleri pani
+Lemon Iced Tea|ml|🍋|ice tea
+Jaljeera Drink|ml|🥤|jal jeera
+Coconut Water|ml|🥥|nariyal pani
+Energy Drink|ml|⚡|red bull
+Rose Sharbat Syrup|ml|🌹|rooh afza sharbat`;
+function cgSlug(s){return String(s).toLowerCase().replace(/\(.*?\)/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function cgNorm(s){return String(s||"").toLowerCase().replace(/\(.*?\)/g,"").replace(/[^a-z0-9]+/g,"")}
+function cgTile(emoji,cat){let t=CG_TINT[cat]||"#f1f6f1";return "data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='240' viewBox='0 0 300 240'><rect width='300' height='240' fill='#ffffff'/><circle cx='150' cy='120' r='100' fill='"+t+"'/><text x='150' y='152' font-size='100' text-anchor='middle'>"+emoji+"</text></svg>")}
+const CG_FALLBACK=cgTile("🛍️","");
+const CG_CATALOGUE=(function(){let out=[],cat="",used={};CG_RAW.split("\n").forEach(l=>{l=l.trim();if(!l)return;if(l[0]==="#"){cat=l.slice(1).trim();return}let p=l.split("|"),id=CG_PREFIX[cat]+"-"+cgSlug(p[0]);if(used[id])id+="-"+(used[id]++);else used[id]=1;out.push({id,name:p[0],category:cat,unit:p[1],emoji:p[2],kw:(p[3]||"").toLowerCase(),img:cgTile(p[2],cat)})});return out})();
+const cgById={};CG_CATALOGUE.forEach(c=>cgById[c.id]=c);
+let cgState={shop:"",cat:"All",q:"",limit:CG_PAGE,tab:"cat",sel:null,listed:{},names:{},loadedFor:"",mine:[],price:"",stock:"",img:"",busy:false,m:{name:"",cat:"",price:"",stock:"",unit:"kg"}};
+function cgShopObj(){return cgState.mine.find(s=>s.id===cgState.shop)||null}
+function cgDefaultCat(s){let c=String((s&&s.category)||"").toLowerCase();if(c==="grocery")return"Grocery";if(c==="dairy")return"Dairy";if(c==="vegetables"||c==="fruits")return"Fruits & Vegetables";if(c==="snacks")return"Snacks";return"All"}
+function catalogueSection(mine){cgState.mine=mine;if(!cgState.shop||!mine.some(s=>s.id===cgState.shop)){cgState.shop=mine[0].id;cgState.cat=cgDefaultCat(mine[0]);cgState.sel=null;cgState.loadedFor="";cgState.listed={};cgState.names={}}setTimeout(cgBoot,0);return '<div class="card cg" id="cgRoot">'+cgInner()+'</div>'}
+async function cgBoot(){let sid=cgState.shop;if(!db||!user||!sid||cgState.loadedFor===sid)return;try{let s=await db.collection("products").where("shopId","==",sid).where("active","==",true).get();if(cgState.shop!==sid)return;let listed={},names={};s.docs.forEach(d=>{let p=d.data();if(p.catalogueId)listed[p.catalogueId]={id:d.id,price:p.price,stock:p.stock};names[cgNorm(p.name)]=1});cgState.listed=listed;cgState.names=names;cgState.loadedFor=sid;cgDraw()}catch(e){console.error(e);let el=document.getElementById("cgFlash");if(el)msg("cgFlash","Shop ke maujooda products load nahi hue: "+e.message)}}
+function cgInner(){let sh=cgState.mine.length>1?'<label>Shop</label><select class="field" onchange="cgShopChange(this.value)">'+cgState.mine.map(s=>'<option value="'+esc(s.id)+'"'+(s.id===cgState.shop?' selected':'')+'>'+esc(s.shopName)+'</option>').join("")+'</select>':'';return '<h3>📚 Add from Common Catalogue</h3><p class="cg-sub">'+CG_CATALOGUE.length+' ready products. Product chuniye, sirf apni price aur stock bhariye.</p>'+sh+'<div class="cg-tabs"><button class="'+(cgState.tab==="cat"?"on":"")+'" onclick="cgTab(\'cat\')">Common Catalogue</button><button class="'+(cgState.tab==="man"?"on":"")+'" onclick="cgTab(\'man\')">Manual + photo</button></div><div id="cgFlash"></div>'+(cgState.tab==="cat"?cgCatHtml():cgManualHtml())}
+function cgCatHtml(){let chips=["All"].concat(CG_CATS).map(c=>'<button class="'+(cgState.cat===c?"on":"")+'" onclick="cgCat(this.dataset.c)" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("");return '<input class="field" id="cgSearch" type="search" placeholder="Search: atta, dahi, aloo, chips..." value="'+esc(cgState.q)+'" oninput="cgSearch(this.value)"><div class="cg-chips">'+chips+'</div>'+cgFormHtml()+'<div id="cgList">'+cgList()+'</div>'}
+function cgFiltered(){let terms=cgState.q.toLowerCase().split(/\s+/).filter(Boolean);return CG_CATALOGUE.filter(c=>(cgState.cat==="All"||c.category===cgState.cat)&&terms.every(t=>(c.name+" "+c.kw+" "+c.category).toLowerCase().includes(t)))}
+function cgList(){let all=cgFiltered(),part=all.slice(0,cgState.limit);if(!all.length)return '<div class="cg-empty">Is search ka koi product nahi mila.</div>';return '<div class="cg-grid">'+part.map(c=>{let l=cgState.listed[c.id];return '<div class="cg-item"><img loading="lazy" src="'+c.img+'" alt="'+esc(c.name)+'"><b>'+esc(c.name)+'</b><small>'+esc(c.category)+' · per '+esc(c.unit)+'</small>'+(l?'<span class="cg-badge">✓ Aapki shop mein: '+money(l.price)+' · stock '+Number(l.stock)+'</span>':'')+'<button class="btn small '+(l?'light':'')+'" onclick="cgSelect(this.dataset.id)" data-id="'+esc(c.id)+'">'+(l?'Edit price / stock':'Select Product')+'</button></div>'}).join("")+'</div>'+(all.length>part.length?'<button class="btn light full" style="margin-top:10px" onclick="cgMore()">Aur dikhayein ('+(all.length-part.length)+' baaki)</button>':'')}
+function cgFormHtml(){let c=cgById[cgState.sel];if(!c)return"";let l=cgState.listed[c.id];return '<div class="cg-form" id="cgForm"><div class="cg-head"><img src="'+c.img+'" alt=""><div><b>'+esc(c.name)+'</b><br><small class="muted">'+esc(c.category)+' · unit: '+esc(c.unit)+'</small></div></div><div class="cg-two"><div><label>Price (₹ per '+esc(c.unit)+')</label><input id="cgPrice" class="field" type="number" min="1" step="any" inputmode="decimal" value="'+esc(cgState.price)+'" oninput="cgState.price=this.value"></div><div><label>Stock</label><input id="cgStock" class="field" type="number" min="0" step="1" inputmode="numeric" value="'+esc(cgState.stock)+'" oninput="cgState.stock=this.value"></div></div><small class="muted">Ye price/stock sirf aapki shop ke liye hai. Doosri shops par asar nahi padta.</small><div class="cg-acts"><button class="btn" onclick="cgSave()">'+(l?'Update price / stock':'Apni shop mein add karein')+'</button><button class="btn light" onclick="cgCancel()">Cancel</button></div><div id="cgMsg"></div></div>'}
+function cgManualHtml(){let m=cgState.m;return '<div class="cg-form" style="border-style:dashed"><b>Apna product khud add karein</b><label>Product name</label><input class="field" value="'+esc(m.name)+'" oninput="cgState.m.name=this.value"><label>Category</label><input class="field" list="cgCatList" value="'+esc(m.cat)+'" oninput="cgState.m.cat=this.value"><datalist id="cgCatList">'+CG_CATS.map(c=>'<option value="'+esc(c)+'">').join("")+'</datalist><div class="cg-two"><div><label>Price (₹)</label><input class="field" type="number" min="1" step="any" inputmode="decimal" value="'+esc(m.price)+'" oninput="cgState.m.price=this.value"></div><div><label>Stock</label><input class="field" type="number" min="0" step="1" inputmode="numeric" value="'+esc(m.stock)+'" oninput="cgState.m.stock=this.value"></div></div><label>Unit</label><input class="field" list="cgUnitList" value="'+esc(m.unit)+'" oninput="cgState.m.unit=this.value"><datalist id="cgUnitList">'+CG_UNITS.map(u=>'<option value="'+u+'">').join("")+'</datalist><label>Product image (photo)</label><input class="field" type="file" accept="image/*" onchange="cgPickImage(this)"><img id="cgPrev" class="cg-prev" alt="" style="'+(cgState.img?'':'display:none')+'" src="'+(cgState.img?esc(cgState.img):'')+'"><div class="cg-acts"><button class="btn" onclick="cgManualAdd()">Publish product</button></div><div id="cgMsg2"></div></div>'}
+function cgDraw(){let r=document.getElementById("cgRoot");if(r)r.innerHTML=cgInner()}
+function cgFlash(t,ok){msg("cgFlash",t,ok)}
+function cgTab(t){cgState.tab=t;cgDraw()}
+function cgCat(c){cgState.cat=c;cgState.limit=CG_PAGE;cgDraw()}
+function cgSearch(v){cgState.q=v;cgState.limit=CG_PAGE;let e=document.getElementById("cgList");if(e)e.innerHTML=cgList()}
+function cgMore(){cgState.limit+=CG_PAGE;let e=document.getElementById("cgList");if(e)e.innerHTML=cgList()}
+function cgShopChange(id){cgState.shop=id;cgState.cat=cgDefaultCat(cgShopObj());cgState.sel=null;cgState.listed={};cgState.names={};cgState.loadedFor="";cgState.q="";cgState.limit=CG_PAGE;cgDraw();cgBoot()}
+function cgSelect(id){let l=cgState.listed[id];cgState.sel=id;cgState.price=l?String(l.price):"";cgState.stock=l?String(l.stock):"";cgDraw();let f=document.getElementById("cgForm");if(f&&f.scrollIntoView)f.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function cgCancel(){cgState.sel=null;cgDraw()}
+async function cgSave(){if(!needLogin()||cgState.busy)return;let c=cgById[cgState.sel],sid=cgState.shop,price=Number(cgState.price),stock=Number(cgState.stock);if(!c||!sid){msg("cgMsg","Pehle product chuniye.");return}if(cgState.price===""||!Number.isFinite(price)||price<=0||cgState.stock===""||!Number.isInteger(stock)||stock<0){msg("cgMsg","Valid price (0 se zyada) aur stock (poora number) bharein.");return}cgState.busy=true;try{let sh=await db.collection("shops").doc(sid).get();if(!sh.exists||sh.data().ownerId!==user.uid||sh.data().status!=="approved")throw Error("Aapki approved shop nahi mili.");let ref=db.collection("products").doc(sid+"_"+c.id),was=false;if(!cgState.listed[c.id]&&cgState.names[cgNorm(c.name)]&&!(await ref.get()).exists)throw Error("Is naam ka product aapki shop mein pehle se hai. Usse product list me edit karein.");await db.runTransaction(async tx=>{let s=await tx.get(ref);if(s.exists){was=true;tx.update(ref,{price,stock,active:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}else{tx.set(ref,{shopId:sid,shopName:sh.data().shopName,ownerId:user.uid,name:c.name,price,stock,category:c.category,imageUrl:c.img,unit:c.unit,catalogueId:c.id,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}});cgState.listed[c.id]={id:ref.id,price,stock};cgState.names[cgNorm(c.name)]=1;cgState.busy=false;cgDraw();cgFlash(was?"Price/stock update ho gaya!":"Product aapki shop mein add ho gaya!",true)}catch(e){cgState.busy=false;msg("cgMsg",e.message)}}
+function cgCompress(file,maxSide,maxLen){return new Promise((res,rej)=>{let u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{let sc=Math.min(1,maxSide/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*sc)),h=Math.max(1,Math.round(im.height*sc)),cv=document.createElement("canvas");cv.width=w;cv.height=h;let cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);let q=.75,out=cv.toDataURL("image/jpeg",q);while(out.length>maxLen&&q>.35){q-=.1;out=cv.toDataURL("image/jpeg",q)}URL.revokeObjectURL(u);out.length>maxLen?rej(Error("Image bahut badi hai, chhoti photo chuniye.")):res(out)}catch(e){rej(e)}};im.onerror=()=>{URL.revokeObjectURL(u);rej(Error("Ye image file padhi nahi ja saki."))};im.src=u})}
+async function cgPickImage(inp){let f=inp.files&&inp.files[0];if(!f)return;if(!/^image\//.test(f.type)){msg("cgMsg2","Sirf image file chuniye.");inp.value="";return}if(f.size>15*1024*1024){msg("cgMsg2","Image 15MB se chhoti honi chahiye.");inp.value="";return}try{cgState.img=await cgCompress(f,400,70000);let p=document.getElementById("cgPrev");if(p){p.src=cgState.img;p.style.display="block"}msg("cgMsg2","Photo taiyar hai.",true)}catch(e){cgState.img="";msg("cgMsg2",e.message)}}
+async function cgManualAdd(){if(!needLogin()||cgState.busy)return;let m=cgState.m,sid=cgState.shop,name=m.name.trim(),category=m.cat.trim(),unit=m.unit.trim(),price=Number(m.price),stock=Number(m.stock);if(!sid||!name||!unit||m.price===""||!Number.isFinite(price)||price<=0||m.stock===""||!Number.isInteger(stock)||stock<0){msg("cgMsg2","Name, valid price, stock aur unit bharein.");return}cgState.busy=true;try{let sh=await db.collection("shops").doc(sid).get();if(!sh.exists||sh.data().ownerId!==user.uid||sh.data().status!=="approved")throw Error("Aapki approved shop nahi mili.");if(cgState.loadedFor!==sid)await cgBoot();if(cgState.names[cgNorm(name)])throw Error("Is naam ka product aapki shop mein pehle se hai.");await db.collection("products").add({shopId:sid,shopName:sh.data().shopName,ownerId:user.uid,name,price,stock,category,imageUrl:cgState.img||"",unit,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()});cgState.names[cgNorm(name)]=1;cgState.m={name:"",cat:"",price:"",stock:"",unit:unit};cgState.img="";cgState.busy=false;cgDraw();cgFlash("Product publish ho gaya!",true)}catch(e){cgState.busy=false;msg("cgMsg2",e.message)}}
+document.addEventListener("error",function(e){let t=e.target;if(t&&t.tagName==="IMG"&&!t.dataset.cgFb){t.dataset.cgFb="1";t.src=CG_FALLBACK}},true);
+</script></body></html>
